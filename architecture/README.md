@@ -98,4 +98,9 @@ The initial test failed due to the Wazuh manager service failing to start. After
 
 I then accessed the Wazuh dashboard and confirmed that my Windows endpoint was active and connected to the Wazuh manager.
 
+## Network Topology
+
+The diagram below illustrates the network architecture of my SOC home lab, including the physical host, virtual network, Windows endpoint, Wazuh SIEM server, and the flow of security event data.
+
+![SOC Home Lab Network Topology](soc-network-topology.png)
 
