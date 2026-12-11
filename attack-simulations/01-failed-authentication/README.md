@@ -173,7 +173,7 @@ Reference: https://attack.mitre.org/techniques/T1110/
 ## 10. Lessons Learned
 
 - Verifying Windows authentication audit policies.
-- Investigating Windows Security Event ID 4625.
+- Investigated Windows Security Event ID 4625.
 - Interpreting authentication status and substatus codes.
 - Identifying local authentication activity.
 - Searching and filtering security alerts within Wazuh.
