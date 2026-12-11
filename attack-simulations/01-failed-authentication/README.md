@@ -41,6 +41,10 @@ This PowerShell command confirmed that both successful and failed authentication
 
 This ensured that Windows was configured to record authentication activity within its Security event log.
 
+### Screenshot - Authentication Audit Policy
+
+![Windows Authentication Audit Policy](screenshots/windows-logon-audit-policy.jpg)
+
 ## 5. Failed Authentication Simulation
 
 To simulate a failed authentication attempt, I locked the Windows endpoint and then entered an incorrect password for the local LabAdmin account through the Windows lock screen.
@@ -48,6 +52,10 @@ To simulate a failed authentication attempt, I locked the Windows endpoint and t
 Windows rejected the authentication attempt and displayed the incorrect password notification.
 
 I then entered the correct password to regain access to the endpoint.
+
+### Screenshot - Failed Authentication Attempt
+
+![Failed Authentication Attempt](screenshots/failed-login-attempt.jpg)
 
 ## 6. Windows Event Log Investigation
 
@@ -77,6 +85,10 @@ The failed authentication attempt was identified through Windows Security Event 
 | Logon Type | 2 |
 | Source Network Address | 127.0.0.1 |
 | Caller Process | C:\Windows\System32\svchost.exe |
+
+### Screenshot - Windows Security Event ID 4625
+
+![Windows Security Event ID 4625](screenshots/windows-event-4625.jpg)
 
 ### Windows Security Event ID 4625 Analysis
 
@@ -119,6 +131,10 @@ Wazuh successfully detected the authentication failure and generated an alert.
 | Dashboard Timestamp | December 10, 2026, 21:21:53 |
 
 This confirmed that Wazuh was receiving security logs from our Windows endpoint and generating alerts as expected. 
+
+### Screenshot - Wazuh Failed Authentication Detection
+
+![Wazuh Failed Authentication Detection](screenshots/wazuh-failed-authentication-detection.jpg)
 
 
 ## 8. MITRE ATT&CK Framework Analysis
