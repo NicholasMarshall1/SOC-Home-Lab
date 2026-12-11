@@ -4,7 +4,7 @@
 
 This project documents the development of my hands-on Security Operations Center (SOC) home lab. I designed this lab to simulate real-world situations that require security monitoring, threat detection, alert investigation, and incident response.
 
-The purpose is to develop my practical defensive cybersecurity skills and gain real experience with the tools, methods, and investigative processes used by SOC analysts.
+The purpose of this is to develop my practical defensive cybersecurity skills and gain real experience with the tools, methods, and investigative processes used by SOC analysts.
 
 ## Project Status
 
