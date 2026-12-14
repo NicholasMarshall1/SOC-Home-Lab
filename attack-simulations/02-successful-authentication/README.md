@@ -41,6 +41,8 @@ auditpol /get /subcategory:"Logon"
 
 **Result:** Success and Failure
 
+![Windows Logon Audit Policy](screenshots/windows-logon-audit-policy.png)
+
 ## 5. Successful Authentication Simulation
 
 To simulate a successful authentication attempt, I signed out and then back into the Windows endpoint using our LabAdmin account. 
@@ -98,6 +100,8 @@ This filter narrowed the Security event log from 15,350 events to 64, which allo
 | Elevated Token | No |
 | Key Length | 0 |
 
+![Windows Security Event ID 4624](screenshots/windows-event-4624.png)
+
 ### Windows Security Event ID 4624 Analysis
 
 - The Logon Type being 2 indicated that the authentication was an interactive logon.
@@ -134,6 +138,8 @@ The search returned four matching alerts within the one-hour time range. I narro
 | Elevated Token | %%1843 (No) |
 | Matching Alerts | 4 |
 | Dashboard Timestamp | December 13, 2026, approximately 21:48:08 |
+
+![Wazuh Successful Authentication Detection](screenshots/wazuh-successful-authentication-detection.png)
 
 ### Event Correlation
 
