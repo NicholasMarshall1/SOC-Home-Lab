@@ -51,6 +51,11 @@ A detailed overview of the network architecture, virtual machine configurations,
 
 This section will document any and all technical challenges, troubleshooting procedures, investigative findings, and the lessons I learn throughout the project.
 
+## Attack Simulations and Investigations
+
+- [Lab 01 - Failed Authentication Detection](attack-simulations/01-failed-authentication/README.md)
+- [Lab 02 - Successful Authentication Detection](attack-simulations/02-successful-authentication/README.md)
+
 ## Disclaimer
 
 All simulations and investigations are conducted within my own authorized home lab for educational and professional development purposes.
