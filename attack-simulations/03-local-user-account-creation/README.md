@@ -57,6 +57,8 @@ The Success result indicates that Windows will generate security audit events fo
 
 Because the auditing policy was already set to Success, no changes to the policy were necessary.
 
+![Windows Account Management Audit Policy](screenshots/windows-account-management-audit-policy.png)
+
 ## 5. Local User Account Creation Simulation
 
 We created the temporary local account by running two commands inside an elevated PowerShell session on our Windows endpoint using our local account, LabAdmin.
@@ -79,6 +81,8 @@ The command confirmed that the account was successfully created, was active, and
 
 We created this account in our controlled lab environment to test our SIEM and gain hands-on experience with the process of detecting, investigating, and triaging local account creation activity.
 
+![Local User Account Creation](screenshots/local-user-account-creation.png)
+
 ## 6. Windows Event Log Investigation
 
 After successfully creating the local user account, I opened Windows Event Viewer and navigated to the Security logs and then sorted the events by time and located Windows Event ID 4720, which represents the successful creation of a user account.
@@ -100,6 +104,8 @@ By examining the event details, I identified LabAdmin as the account responsible
 | New Account | SOC-TestUser |
 | New Account Domain | WIN10-ENDPOINT |
 | Audit Result | Audit Success |
+
+![Windows Security Event ID 4720](screenshots/windows-event-4720.png)
 
 The Subject Logon ID acts as a temporary identifier for a specific logon session. I can use this identifier to correlate other Windows security events associated with the same logon session on the endpoint. One of the things I learned is that Logon IDs are only guaranteed to be unique between system restarts.
 
@@ -127,6 +133,8 @@ The search returned one matching alert. The rule description indicated that a us
 | Rule Description | User account enabled or created |
 | Matching Alerts | 1 |
 | Search Time Range | Last 1 hour |
+
+![Wazuh Local Account Creation Detection](screenshots/wazuh-local-account-creation-detection.png)
 
 ### Event Correlation
 
@@ -180,6 +188,7 @@ Using the following PowerShell command I removed the temporary local account:
 ```powershell
 net user SOC-TestUser /delete
 ```
+![Local User Account Removal](screenshots/local-user-account-removal.png)
 
 I confirmed the deletion of SOC-TestUser account through Windows Event Viewer by locating Windows Event ID 4726, which represents the deletion of a user account.
 
@@ -197,6 +206,8 @@ I confirmed the deletion of SOC-TestUser account through Windows Event Viewer by
 | Deleted Account | SOC-TestUser |
 | Account Domain | WIN10-ENDPOINT |
 | Audit Result | Audit Success |
+
+![Windows Security Event ID 4726](screenshots/windows-event-4726.png)
 
 The removal of the account was simply part of the lab cleanup. However, if this had not been a simulation and the account creation was determined to be unauthorized, disabling or removing the account could be necessary as part of the remediation process.
 
