@@ -1,14 +1,16 @@
 # Lab 03 - Local User Account Creation Detection
 
-**Investigation ID:** SOC-004  
-**Date:** December 14, 2026  
-**Environment:** SOC Home Lab  
-**Endpoint:** WIN10-ENDPOINT  
-**SIEM:** Wazuh  
-**Status:** Closed  
-**Classification:** Benign Positive  
----
 ## 1. The Overview
+
+| Property | Details |
+|---|---|
+| Investigation ID | SOC-004 |
+| Date | December 14, 2026 |
+| Environment | SOC Home Lab |
+| Endpoint | WIN10-ENDPOINT |
+| SIEM | Wazuh |
+| Investigation Status | Closed |
+| Classification | Benign Positive |
 
 During this lab, we simulated the creation of a local user account by an existing account to demonstrate the MITRE ATT&CK technique T1136.001 (Create Account: Local Account). This technique involves creating a new local account for the purpose of persistence.
 
