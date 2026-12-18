@@ -147,7 +147,7 @@ As expected, the search returned two matching alerts. The addition of SOC-Test t
 
 The Administrators group modification received a higher severity level because of the potential security risks associated with granting an account administrative privileges.
 
-Severity alone does not determine whether an activity is malicious because some activities that trigger SIEM alerts may be authorized tests or legitimate administrative tasks.
+It is important to note that severity score alone does not determine whether an activity is malicious because some activities that can trigger SIEM alerts may be authorized tests or legitimate administrative tasks.
 
 ### Event Correlation - Administrators Group Modification
 
