@@ -242,3 +242,7 @@ If this had been a real-world situation where the authorization of the account c
 - Evaluating MITRE ATT&CK techniques and determining whether the assigned techniques are accurate.
 - Distinguishing between authorized account creation and malicious persistence.
 - Performing post-simulation cleanup by removing accounts that will no longer be used.
+
+---
+
+**Author:** Nicholas Marshall
