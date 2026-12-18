@@ -55,6 +55,8 @@ auditpol /get /subcategory:"Security Group Management"
 
 The result showed me that Windows was able to record successful security group management activities in the Windows Security event log.
 
+![Security Group Management Audit Policy](screenshots/windows-security-group-management-audit-policy.png)
+
 ## 5. Local User Creation and Privilege Modification
 
 ### Creating a Standard User Account
@@ -70,8 +72,9 @@ After creating the account, I ran the following command to verify its account in
 ```powershell
 net user SOC-Test
 ```
-
 The results confirmed that SOC-Test was a standard local user account and belonged to the Users group.
+
+![Standard Local User Account](screenshots/local-user-before-privilege-escalation.png)
 
 ### Modifying Administrative Privileges
 
@@ -88,6 +91,8 @@ net user SOC-Test
 ```
 
 The results confirmed that SOC-Test was now a part of both the Users and Administrators groups.
+
+![Administrative Group Membership Modification](screenshots/local-user-after-privilege-escalation.png)
 
 ### Group Membership Comparison
 
@@ -122,6 +127,14 @@ It's important to note that Windows Event ID 4732 does not distinguish between d
 | Group Domain | Builtin | Builtin |
 | Keywords | Audit Success | Audit Success |
 
+#### Users Group Modification
+
+![Windows Event ID 4732 - Users Group](screenshots/windows-event-4732-standard-user.png)
+
+#### Administrators Group Modification
+
+![Windows Event ID 4732 - Administrators Group](screenshots/windows-event-4732-administrators.png)
+
 ## 7. Wazuh SIEM Detection and Event Correlation
 
  To find the alerts inside of the Wazuh SIEM I went to the Threat Hunting section, and filtered the search for Windows Event ID 4732, and set the time range to the last hour.
@@ -144,6 +157,8 @@ As expected, the search returned two matching alerts. The addition of SOC-Test t
 | Rule Description | Users Group Changed | Administrators Group Changed |
 | Rule Level | 5 | 12 |
 | Dashboard Time | 7:29:43 PM | 7:34:09 PM |
+
+![Wazuh Group Membership Modification Detection](screenshots/wazuh-group-membership-modification-detection.png)
 
 The Administrators group modification received a higher severity level because of the potential security risks associated with granting an account administrative privileges.
 
@@ -201,6 +216,7 @@ After completing my investigation, I removed SOC-Test from the local Administrat
 ```powershell
 net localgroup Administrators SOC-Test /delete
 ```
+![Administrative Group Membership Removal](screenshots/local-administrators-membership-removal.png)
 
 After running the command, I looked at Windows Event ID 4733 which represents the removal of a member from a security-enabled local group. I used this event to verify that SOC-Test user was successfully removed from the Administrators group before eventually deleting the account.
 
@@ -221,6 +237,8 @@ After running the command, I looked at Windows Event ID 4733 which represents th
 | Group Domain | Builtin |
 | Keywords | Audit Success |
 
+![Windows Event ID 4733](screenshots/windows-event-4733.png)
+
 ### Deleting the Temporary Account
 
 To delete the user I ran this command and concluded the cleanup of my lab environment.
@@ -228,6 +246,8 @@ To delete the user I ran this command and concluded the cleanup of my lab enviro
 ```powershell
 net user SOC-Test /delete
 ```
+![Temporary Local Account Deletion](screenshots/local-test-account-deletion.png)
+
 ## 10. Final Investigation Findings
 
 ### Final Investigation Summary
