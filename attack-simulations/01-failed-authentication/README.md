@@ -181,3 +181,7 @@ Reference: https://attack.mitre.org/techniques/T1110/
 - Distinguishing between a benign positive and a false positive.
 - Using the MITRE ATT&CK framework to evaluate an alert and classify it accordingly.
 - Documenting and closing security investigations.
+
+---
+
+**Author:** Nicholas Marshall
