@@ -192,3 +192,6 @@ In this case, the authentication was intentionally performed using an authorized
 - Correlating Windows security events with Wazuh alerts using Logon IDs.
 - Evaluating different MITRE ATT&CK Framework classifications.
 
+---
+
+**Author:** Nicholas Marshall
